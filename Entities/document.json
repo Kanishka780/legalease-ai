@@ -1,0 +1,44 @@
+{
+  "name": "Document",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Document title or filename"
+    },
+    "original_content": {
+      "type": "string",
+      "description": "Original document text"
+    },
+    "anonymized_content": {
+      "type": "string",
+      "description": "Anonymized version of the document"
+    },
+    "document_type": {
+      "type": "string",
+      "enum": [
+        "contract",
+        "agreement",
+        "policy",
+        "terms",
+        "nda",
+        "other"
+      ],
+      "description": "Type of legal document"
+    },
+    "file_url": {
+      "type": "string",
+      "description": "URL if document was uploaded as file"
+    },
+    "anonymization_map": {
+      "type": "object",
+      "description": "Mapping of anonymized tokens to original values",
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "title",
+    "original_content",
+    "anonymized_content"
+  ]
+}

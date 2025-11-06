@@ -1,0 +1,56 @@
+{
+  "name": "Analysis",
+  "type": "object",
+  "properties": {
+    "document_id": {
+      "type": "string",
+      "description": "Reference to the analyzed document"
+    },
+    "agent_type": {
+      "type": "string",
+      "enum": [
+        "context",
+        "intake",
+        "negotiation",
+        "future",
+        "comparison"
+      ],
+      "description": "Type of agent that performed the analysis"
+    },
+    "prompt_used": {
+      "type": "string",
+      "description": "The prompt sent to the AI"
+    },
+    "result": {
+      "type": "object",
+      "description": "Structured analysis result from AI",
+      "additionalProperties": true
+    },
+    "summary": {
+      "type": "string",
+      "description": "Brief summary of the analysis"
+    },
+    "key_findings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Main findings from the analysis"
+    },
+    "risk_level": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "description": "Overall risk assessment"
+    }
+  },
+  "required": [
+    "document_id",
+    "agent_type",
+    "result"
+  ]
+}

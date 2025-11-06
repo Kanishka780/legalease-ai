@@ -1,0 +1,59 @@
+{
+  "name": "Comparison",
+  "type": "object",
+  "properties": {
+    "document_a_id": {
+      "type": "string",
+      "description": "First document being compared"
+    },
+    "document_b_id": {
+      "type": "string",
+      "description": "Second document being compared"
+    },
+    "differences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "added",
+              "removed",
+              "modified"
+            ]
+          },
+          "section": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "significance": {
+            "type": "string",
+            "enum": [
+              "minor",
+              "moderate",
+              "major",
+              "critical"
+            ]
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "string",
+      "description": "Overall comparison summary"
+    },
+    "recommendation": {
+      "type": "string",
+      "description": "AI recommendation based on differences"
+    }
+  },
+  "required": [
+    "document_a_id",
+    "document_b_id",
+    "differences",
+    "summary"
+  ]
+}
